@@ -1,1 +1,172 @@
-??올리는거야?
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub 업로드 연습</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 900px;
+      margin: 40px auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #1d4ed8;
+    }
+
+    code {
+      background: #eef2ff;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .step {
+      margin-bottom: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      border-left: 5px solid #3b82f6;
+      border-radius: 8px;
+    }
+
+    .highlight {
+      color: #dc2626;
+      font-weight: bold;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      margin-top: 30px;
+    }
+
+    .cmd {
+      background: #111827;
+      color: #f9fafb;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      font-family: Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>GitHub 파일 업로드 연습</h1>
+
+    <div class="card">
+      <h2>1. txt 파일 업로드</h2>
+      <div class="step">
+        먼저 연습용으로 <code>test.txt</code> 파일을 만든다.
+      </div>
+      <div class="step">
+        Git이 변경사항을 추적하도록 add 한다.
+      </div>
+      <div class="cmd">
+git add test.txt
+git commit -m "Add test.txt"
+git push origin main
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. README.md 업로드</h2>
+      <div class="step">
+        프로젝트 설명용 파일인 <code>README.md</code>를 작성한다.
+      </div>
+      <div class="step">
+        보통 프로젝트 소개, 실행 방법, 폴더 구조 등을 적는다.
+      </div>
+      <div class="cmd">
+git add README.md
+git commit -m "Add README.md"
+git push origin main
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. vue.project 업로드</h2>
+      <div class="step">
+        Vue 프로젝트 폴더를 GitHub에 올릴 수 있다.
+      </div>
+      <div class="step">
+        단, <span class="highlight">node_modules 는 올리지 않는다.</span>
+      </div>
+      <div class="step">
+        그래서 보통 <code>.gitignore</code> 파일에 <code>node_modules/</code>를 적어둔다.
+      </div>
+      <div class="cmd">
+git add .
+git commit -m "Upload Vue project"
+git push origin main
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. 겹치는 파일 지우기</h2>
+      <div class="step">
+        같은 이름 파일이 중복되거나 필요 없는 파일이 있으면 삭제한다.
+      </div>
+      <div class="step">
+        예: 예전 txt 파일과 새 파일이 겹치면 정리 후 다시 반영한다.
+      </div>
+      <div class="cmd">
+git rm old_file.txt
+git commit -m "Remove duplicate file"
+git push origin main
+      </div>
+      <ul>
+        <li>로컬에서 파일을 지운 뒤 <code>git add .</code> 해도 반영 가능</li>
+        <li>삭제도 하나의 변경사항이라 commit 해야 GitHub에 반영됨</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>5. 전체 흐름 정리</h2>
+      <ul>
+        <li>파일 생성 또는 수정</li>
+        <li><code>git add .</code> 또는 <code>git add 파일명</code></li>
+        <li><code>git commit -m "메시지"</code></li>
+        <li><code>git push origin main</code></li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      GitHub 연습용 HTML 페이지
+    </div>
+  </div>
+</body>
+</html>
